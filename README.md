@@ -1,10 +1,13 @@
 # HomeKeyESP32
 
 **Apple HomeKey NFC authentication for ESP32 Arduino projects**
+
+
 作者：**Leo Yuan（袁睿强）**
-邮箱：**yuanruiqiang2022@icloud.com**
+
+
 版本：**1.0.0**
-GitHub：`https://github.com/nhyrq/HomeKeyESP32`
+
 
 HomeKeyESP32 是一个面向 Arduino-ESP32 的 Apple HomeKey 移植与封装项目。它把 NFC 读卡、HomeKey 认证、凭证存储和 HomeKit 的 NFCAccess 服务整合成一套 Arduino API，让开发者可以在自己的 ESP32 工程里直接接入真实的 Apple HomeKey 认证，而不必进入 ESP-IDF / CMake 的开发流程。
 
@@ -12,19 +15,19 @@ HomeKeyESP32 是一个面向 Arduino-ESP32 的 Apple HomeKey 移植与封装项�
 
 > **项目状态**：1.0.0 是正式发布版本号。iPhone 与 Apple Watch 的真实 HomeKey 刷卡认证已在开发过程中实机验证通过；1.0.0 在此基础上整理了对外接口（单实例保护、一次性配置、HomeSpan 同步内收），发布前建议再用最终源码做一次干净编译和实机复测。本项目为开发板实验项目，不包含真实电机、门锁驱动或机械安全逻辑。
 
----
+***
 
 ## 目录
 
-1. [轻松使用](#1-轻松使用)
-2. [关于这个项目](#2-关于这个项目)
-3. [原理机制解析](#3-原理机制解析)
-4. [常见问题排查](#4-常见问题排查)
-5. [版权与许可](#5-版权与许可)
-6. [感谢](#6-感谢)
-7. [问题反馈与发布信息](#7-问题反馈与发布信息)
+1. [轻松使用](#1-%E8%BD%BB%E6%9D%BE%E4%BD%BF%E7%94%A8)
+2. [关于这个项目](#2-%E5%85%B3%E4%BA%8E%E8%BF%99%E4%B8%AA%E9%A1%B9%E7%9B%AE)
+3. [原理机制解析](#3-%E5%8E%9F%E7%90%86%E6%9C%BA%E5%88%B6%E8%A7%A3%E6%9E%90)
+4. [常见问题排查](#4-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5)
+5. [版权与许可](#5-%E7%89%88%E6%9D%83%E4%B8%8E%E8%AE%B8%E5%8F%AF)
+6. [感谢](#6-%E6%84%9F%E8%B0%A2)
+7. [问题反馈与发布信息](#7-%E9%97%AE%E9%A2%98%E5%8F%8D%E9%A6%88%E4%B8%8E%E5%8F%91%E5%B8%83%E4%BF%A1%E6%81%AF)
 
----
+***
 
 # 1. 轻松使用
 
@@ -35,9 +38,9 @@ HomeKeyESP32 是一个面向 Arduino-ESP32 的 Apple HomeKey 移植与封装项�
 当前开发和测试使用的组合：
 
 | 设备 | 配置 |
-|---|---|
-| 主控 | ESP32-WROOM-32 / ESP32 Dev Module |
-| NFC 读卡器 | PN532，SPI 模式 |
+| --- | --- |
+| 主控 | ESP32 Dev Module |
+| NFC 读卡器 | PN532 SPI 模式 |
 | NFC 协议 | ISO/IEC 14443 Type A，以及 Apple HomeKey 所需的 ECP 与 APDU 交互 |
 | HomeKit 框架 | HomeSpan |
 | 凭证存储 | ESP32 Preferences（NVS） |
@@ -47,7 +50,7 @@ HomeKeyESP32 是一个面向 Arduino-ESP32 的 Apple HomeKey 移植与封装项�
 示例默认使用以下 SPI 引脚，全部可通过 API 修改：
 
 | PN532 | ESP32 GPIO |
-|---|---:|
+| --- | ---: |
 | SCK | 18 |
 | MISO | 19 |
 | MOSI | 23 |
@@ -55,6 +58,8 @@ HomeKeyESP32 是一个面向 Arduino-ESP32 的 Apple HomeKey 移植与封装项�
 | GND | GND |
 | VCC | 按模块规格连接（常见模块为 3V3） |
 | RSTPD_N（可选） | 未接线时保持悬空，代码中 `reset = -1` |
+
+<!--editor-kit-table-meta=%7B%22version%22%3A1%2C%22cells%22%3A%5B%7B%22row%22%3A7%2C%22col%22%3A1%2C%22ops%22%3A%5B%7B%22insert%22%3A%22*%22%2C%22attributes%22%3A%7B%22lmkr%22%3A%221%22%2C%22align%22%3A%22right%22%7D%7D%2C%7B%22insert%22%3A%22%E6%9C%AA%E6%8E%A5%E7%BA%BF%E6%97%B6%E4%BF%9D%E6%8C%81%E6%82%AC%E7%A9%BA%EF%BC%8C%E4%BB%A3%E7%A0%81%E4%B8%AD%20%22%7D%2C%7B%22insert%22%3A%22reset%20%3D%20-1%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%5Cn%22%7D%5D%7D%5D%7D-->
 
 [此处插入 PN532 与 ESP32 接线示意图]
 
@@ -74,7 +79,7 @@ HomeKeyESP32 是一个面向 Arduino-ESP32 的 Apple HomeKey 移植与封装项�
 1. 在开发板管理器中安装 ESP32 平台（Arduino-ESP32 Core 3.x）。
 2. 在库管理器中安装 HomeSpan。
 
-本项目**不需要** ESP-IDF、CMake、`idf.py`，也**不需要**安装 Seeed PN532 或 Adafruit PN532 库——SPI 传输层已随库分发。TinyCBOR、libsodium、mbedTLS 由 ESP32 Arduino Core 提供，不单独复制进本库。
+本项目**不需要** ESP-IDF、CMake、idf.py，也**不需要**安装 Seeed PN532 或 Adafruit PN532 库——SPI 传输层已随库分发。TinyCBOR、libsodium、mbedTLS 由 ESP32 Arduino Core 提供，不单独复制进本库。
 
 ### 安装库
 
@@ -86,7 +91,7 @@ HomeKeyESP32 是一个面向 Arduino-ESP32 的 Apple HomeKey 移植与封装项�
 
 ## 1.3 库目录结构
 
-```text
+```
 HomeKeyESP32/
 ├── examples/
 │   ├── HomeKeyHomeSpan/        # HomeKit + HomeKey 完整示例（主示例）
@@ -226,7 +231,7 @@ void loop() {
 
 判断凭证是否真的配置成功，看这一行：
 
-```text
+```
 [HomeKey] Reader Key: present; GID bytes: 8; sub-ID bytes: 8; issuers: 1; endpoints: 1
 ```
 
@@ -239,7 +244,7 @@ Apple Home 的界面和设置步骤会随 iOS / watchOS 版本变化，请以设
 `HomeKeyESP32.h` 中的主要入口：
 
 | API | 作用 |
-|---|---|
+| --- | --- |
 | `PreferencesCredentialStore credentialStore` | 创建 Preferences 凭证存储对象 |
 | `credentialStore.begin("homekey")` | 初始化存储（命名空间可改），失败返回 `false` |
 | `credentialStore.hasReaderKey()` | 查询是否已写入 Reader Identity |
@@ -261,6 +266,8 @@ Apple Home 的界面和设置步骤会随 iOS / watchOS 版本变化，请以设
 | `homeKey.loop()` | 在主循环中驱动 NFC 轮询和控制器同步 |
 | `homeKey.readerReady()` | 查询读卡器是否就绪 |
 
+<!--editor-kit-table-meta=%7B%22version%22%3A1%2C%22cells%22%3A%5B%7B%22row%22%3A2%2C%22col%22%3A1%2C%22ops%22%3A%5B%7B%22insert%22%3A%22*%22%2C%22attributes%22%3A%7B%22lmkr%22%3A%221%22%7D%7D%2C%7B%22insert%22%3A%22%E5%88%9D%E5%A7%8B%E5%8C%96%E5%AD%98%E5%82%A8%EF%BC%88%E5%91%BD%E5%90%8D%E7%A9%BA%E9%97%B4%E5%8F%AF%E6%94%B9%EF%BC%89%EF%BC%8C%E5%A4%B1%E8%B4%A5%E8%BF%94%E5%9B%9E%20%22%7D%2C%7B%22insert%22%3A%22false%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%5Cn%22%7D%5D%7D%2C%7B%22row%22%3A4%2C%22col%22%3A0%2C%22ops%22%3A%5B%7B%22insert%22%3A%22*%22%2C%22attributes%22%3A%7B%22lmkr%22%3A%221%22%7D%7D%2C%7B%22insert%22%3A%22credentialStore.eraseReaderKey()%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%20%2F%20%22%7D%2C%7B%22insert%22%3A%22deleteAllReaderData()%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%5Cn%22%7D%5D%7D%2C%7B%22row%22%3A10%2C%22col%22%3A1%2C%22ops%22%3A%5B%7B%22insert%22%3A%22*%22%2C%22attributes%22%3A%7B%22lmkr%22%3A%221%22%7D%7D%2C%7B%22insert%22%3A%22%E8%AE%BE%E7%BD%AE%20Wallet%20%E5%8D%A1%E9%9D%A2%E9%A2%9C%E8%89%B2%EF%BC%9A%22%7D%2C%7B%22insert%22%3A%22Tan%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%20%2F%20%22%7D%2C%7B%22insert%22%3A%22Gold%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%20%2F%20%22%7D%2C%7B%22insert%22%3A%22Silver%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%20%2F%20%22%7D%2C%7B%22insert%22%3A%22Black%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%5Cn%22%7D%5D%7D%2C%7B%22row%22%3A12%2C%22col%22%3A1%2C%22ops%22%3A%5B%7B%22insert%22%3A%22*%22%2C%22attributes%22%3A%7B%22lmkr%22%3A%221%22%7D%7D%2C%7B%22insert%22%3A%22%E5%8F%96%20HomeSpan%20%E6%8E%A7%E5%88%B6%E5%99%A8%E5%9B%9E%E8%B0%83%EF%BC%8C%E4%BA%A4%E7%BB%99%20%22%7D%2C%7B%22insert%22%3A%22homeSpan.setControllerCallback()%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%5Cn%22%7D%5D%7D%2C%7B%22row%22%3A14%2C%22col%22%3A1%2C%22ops%22%3A%5B%7B%22insert%22%3A%22*%22%2C%22attributes%22%3A%7B%22lmkr%22%3A%221%22%7D%7D%2C%7B%22insert%22%3A%22%E5%8F%91%E7%8E%B0%20Type-A%20%E7%9B%AE%E6%A0%87%E7%9A%84%E5%9B%9E%E8%B0%83%20%22%7D%2C%7B%22insert%22%3A%22(const%20uint8_t*%20uid%2C%20size_t%20len)%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%5Cn%22%7D%5D%7D%2C%7B%22row%22%3A15%2C%22col%22%3A1%2C%22ops%22%3A%5B%7B%22insert%22%3A%22*%22%2C%22attributes%22%3A%7B%22lmkr%22%3A%221%22%7D%7D%2C%7B%22insert%22%3A%22%E8%AE%A4%E8%AF%81%E6%88%90%E5%8A%9F%E5%9B%9E%E8%B0%83%20%22%7D%2C%7B%22insert%22%3A%22(const%20ddk%3A%3AAuthOutcome%26)%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%5Cn%22%7D%5D%7D%2C%7B%22row%22%3A16%2C%22col%22%3A1%2C%22ops%22%3A%5B%7B%22insert%22%3A%22*%22%2C%22attributes%22%3A%7B%22lmkr%22%3A%221%22%7D%7D%2C%7B%22insert%22%3A%22%E8%AE%A4%E8%AF%81%E5%A4%B1%E8%B4%A5%E5%9B%9E%E8%B0%83%20%22%7D%2C%7B%22insert%22%3A%22(const%20ddk%3A%3AAuthOutcome%26)%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%5Cn%22%7D%5D%7D%2C%7B%22row%22%3A17%2C%22col%22%3A1%2C%22ops%22%3A%5B%7B%22insert%22%3A%22*%22%2C%22attributes%22%3A%7B%22lmkr%22%3A%221%22%7D%7D%2C%7B%22insert%22%3A%22%E9%94%99%E8%AF%AF%E5%9B%9E%E8%B0%83%20%22%7D%2C%7B%22insert%22%3A%22(HomeKeyError%2C%20const%20char*)%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%5Cn%22%7D%5D%7D%2C%7B%22row%22%3A18%2C%22col%22%3A0%2C%22ops%22%3A%5B%7B%22insert%22%3A%22*%22%2C%22attributes%22%3A%7B%22lmkr%22%3A%221%22%7D%7D%2C%7B%22insert%22%3A%22homeKey.begin()%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%20%2F%20%22%7D%2C%7B%22insert%22%3A%22begin(config)%22%2C%22attributes%22%3A%7B%22inlineCode%22%3A%22true%22%7D%7D%2C%7B%22insert%22%3A%22%5Cn%22%7D%5D%7D%5D%7D-->
+
 `addNFCAccessService()` 创建的服务与你自己写的 `Service::LockMechanism` 是两个独立服务，库不接管你的锁控制代码。
 
 ### Flow 与认证策略
@@ -268,7 +275,7 @@ Apple Home 的界面和设置步骤会随 iOS / watchOS 版本变化，请以设
 `HomeKeyConfig` 中的 `targetFlow` 对应 DigitalDoorKey 的认证流程选择：
 
 | 值 | 含义 |
-|---|---|
+| --- | --- |
 | `ddk::Flow::Fast` | 默认。先走快速认证（Auth0），失败再升级 |
 | `ddk::Flow::Standard` | 标准流程（Auth1） |
 | `ddk::Flow::StepUp` | 最严格，包含证明（Attestation）环节 |
@@ -280,7 +287,7 @@ Apple Home 的界面和设置步骤会随 iOS / watchOS 版本变化，请以设
 串口打印的 `HomeKey error N` 对应 `HomeKeyESP32NS::Error`：
 
 | 值 | 枚举 | 含义 |
-|---:|---|---|
+| ---: | --- | --- |
 | 0 | `None` | 无错误 |
 | 1 | `PreferencesInitFailed` | Preferences 初始化失败 |
 | 2 | `Pn532NotFound` | 读不到 PN532（接线 / SPI 模式 / 供电） |
@@ -299,7 +306,7 @@ Apple Home 的界面和设置步骤会随 iOS / watchOS 版本变化，请以设
 `ddk::AuthOutcome::reason` 是 `ddk::FailureReason`，日志里的 `reason N`：
 
 | 值 | 枚举 |
-|---:|---|
+| ---: | --- |
 | 0 | `None` |
 | 1 | `Auth0Reject` |
 | 2 | `Auth0FastMiss` |
@@ -323,11 +330,14 @@ Apple Home 的界面和设置步骤会随 iOS / watchOS 版本变化，请以设
 - `update()` 与 `onAuthenticated()` 里不要出现长 `delay()` 或等待电机到位的循环。
 - 把开锁动作交给非阻塞状态机（时间戳 + 状态标志、队列或独立任务）。
 - 确认机构到位后再 `setVal(UNLOCKED / LOCKED)`；检测不到就保持原状态，不要伪造成功。
+
+> 为什么要 `setVal(UNLOCKED / LOCKED)`？是因为在HomeKit中，对于门锁类型的配件需要在用户发出操作请求后验证是否操作成功。
+
 - 真实门锁需要独立的限位、故障检测、断电处理和机械应急方式，本项目不提供这些安全功能。
 
 回调执行上下文：`onAuthenticated()` 等回调在 `homeKey.loop()` 的调用栈内触发，也就是说与 `homeSpan.poll()` 位于同一个 Arduino loop 任务，因此**可以直接访问 HomeSpan characteristic**（示例正是这样做的）。代价是回调里的耗时操作会推迟下一轮 NFC 轮询，所以只在这里发命令、不要在这里等动作完成。
 
----
+***
 
 # 2. 关于这个项目
 
@@ -343,7 +353,7 @@ Apple Home 的界面和设置步骤会随 iOS / watchOS 版本变化，请以设
 
 对我来说，HomeKeyESP32 不只是一个功能移植，也是一次完整的嵌入式项目实践：阅读别人代码、理解协议、定位硬件问题、整理 API、设计示例、写文档，并尝试把一个个人实验整理成别人也能使用的开源项目。
 
----
+***
 
 # 3. 原理机制解析
 
@@ -435,7 +445,7 @@ struct LOCK : Service::LockMechanism {
 
 `LockMechanism` 用到两个 characteristic：
 
-- `LockTargetState`：Controller 请求的目标，常用 `0 = UNLOCK`、`1 = LOCK`。
+- `LockTargetState`：Controller 请求的目标，`0 = UNLOCK`、`1 = LOCK`。
 - `LockCurrentState`：配件报告的实际状态，`0 = UNLOCKED`、`1 = LOCKED`，还可以是 JAMMED、UNKNOWN。
 
 在 `update()` 中用 `getNewVal()` 读本次写入的目标值，用 `setVal()` 更新真实状态并由 HomeSpan 向 Controller 通知变化。只改 `targetState` 不会让 Home App 认为锁已经动过——必须提交 `currentState`。
@@ -456,7 +466,7 @@ struct LOCK : Service::LockMechanism {
 
 这些问题基本都靠串口日志、NFC 交互结果和 HomeKit 实际行为逐项排查。第 4 节把这些坑整理成了可直接查阅的排查表。
 
----
+***
 
 # 4. 常见问题排查
 
@@ -476,7 +486,7 @@ struct LOCK : Service::LockMechanism {
 
 典型报错：
 
-```text
+```
 'class PN532' has no member named 'inCommunicateThru'
 no matching function for call to 'PN532::readPassiveTargetID(...)'
 ```
@@ -497,7 +507,7 @@ no matching function for call to 'PN532::readPassiveTargetID(...)'
 
 如果没清空仍然丢：早期版本在 `setup()` 里提前同步控制器，会把“尚未加载的空列表”当成取消配对而删除 Reader Key。1.0.0 已改为在 `loop()` 首次 `poll()` 之后同步。看到下面两行说明恢复正常：
 
-```text
+```
 [HomeKey] Reconciling issuers after HomeSpan restored its paired-controller list.
 [HomeKey] Reader Key: present; GID bytes: 8; sub-ID bytes: 8; issuers: 1; endpoints: 1
 ```
@@ -508,7 +518,7 @@ no matching function for call to 'PN532::readPassiveTargetID(...)'
 
 如果仍复现，请提供：
 
-```text
+```
 [NFC] APDU transport failed (INS=0x.., command=.. bytes): ...
 ```
 
@@ -518,7 +528,7 @@ no matching function for call to 'PN532::readPassiveTargetID(...)'
 
 `INRelease` 只释放 PN532 当前登记的目标，不代表设备已经离开感应区。库内用 TagRemovalGuard 处理：认证结束后不再立刻重开 ECP，而是连续检测不到目标才重新武装，日志为：
 
-```text
+```
 [NFC] Target removed; reader re-armed.
 ```
 
@@ -539,7 +549,7 @@ no matching function for call to 'PN532::readPassiveTargetID(...)'
 
 早期版本会在空闲轮询时反复打印 `InCommunicateThru status byte` 的诊断。1.0.0 已只在异常时输出，并去掉了重复的凭证摘要行。若仍频繁出现，说明 ECP 轮询确实在持续失败，结合 4.1 检查硬件。
 
----
+***
 
 # 5. 版权与许可
 
@@ -550,7 +560,7 @@ no matching function for call to 'PN532::readPassiveTargetID(...)'
 采用 MIT 不代表可以删除上游项目已有的版权声明。随库分发的文件对应的许可证都在根目录保留：
 
 | 文件 | 内容 |
-|---|---|
+| --- | --- |
 | `LICENSE` | 本库 MIT 许可 + 上游 HomeKey-ESP32 版权声明 |
 | `LICENSE-DigitalDoorKey` | DigitalDoorKey（MIT） |
 | `LICENSE-HomeSpan-reference` | HomeSpan 参考许可（HomeSpan 本身作为外部依赖安装） |
@@ -577,7 +587,7 @@ Apple、Apple Home、HomeKey、iPhone 和 Apple Watch 等名称及相关商标�
 
 本项目按“现状”提供，不对适销性、特定用途适用性、持续兼容性或物理门锁安全作出保证。请勿仅依赖未经完整安全评估的开发板和实验代码保护人员或财产安全。
 
----
+***
 
 # 6. 感谢
 
@@ -591,13 +601,17 @@ Apple、Apple Home、HomeKey、iPhone 和 Apple Watch 等名称及相关商标�
 
 最后，也感谢愿意尝试、反馈问题和改进 HomeKeyESP32 的每一位使用者。这个项目来自一个高中生的业余兴趣，希望它也能成为其他人学习 NFC、ESP32、HomeKit 和嵌入式开发的一个起点。
 
----
+***
 
 # 7. 问题反馈与发布信息
 
 作者：**Leo Yuan（袁睿强）**
+
+
 邮箱：**yuanruiqiang2022@icloud.com**
-GitHub：`https://github.com/nhyrq`
+
+
+GitHub：[`https://github.com/nhyrq`](https://github.com/nhyrq)
 
 报告问题时，建议提供：
 
