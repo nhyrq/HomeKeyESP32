@@ -6,7 +6,7 @@ Author: **Leo Yuan (袁睿强)**
 
 Version: **1.0.0**
 
-**中文版 / Chinese version:** [README.md](https://my.feishu.cn/file/XSw6bC4VOo5RrNxKAe9cjUc5ngb)
+**中文版 / Chinese version:** [README.md](/README.md)
 
 HomeKeyESP32 is an Apple HomeKey port and wrapper for Arduino-ESP32. It brings NFC reading, HomeKey authentication, credential storage and the HomeKit NFCAccess service together into one Arduino API, so you can add real Apple HomeKey authentication to your own ESP32 project without entering the ESP-IDF / CMake workflow.
 
