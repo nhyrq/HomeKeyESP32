@@ -2,7 +2,7 @@
 
 **Apple HomeKey NFC authentication for ESP32 Arduino projects**
 
-**English version：** [README.en.md](https://my.feishu.cn/file/DWj0bXUhFo1FMhxcq2WccAUAnMc)
+**English version：** [README.en.md](/README.en.md)
 
 
 作者：**Leo Yuan（袁睿强）**
